@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Game - Reken Puzzel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 24 Game</h1>
+            <p class="subtitle">Maak 24 met de vier getallen!</p>
+        </header>
+
+        <div class="level-selector">
+            <h2>Kies je niveau:</h2>
+            <div class="level-buttons">
+                <button class="level-btn" data-level="1">⭐<br>Niveau 1</button>
+                <button class="level-btn" data-level="2">⭐⭐<br>Niveau 2</button>
+                <button class="level-btn" data-level="3">⭐⭐⭐<br>Niveau 3</button>
+                <button class="level-btn" data-level="4">⭐⭐⭐⭐<br>Niveau 4</button>
+                <button class="level-btn" data-level="5">⭐⭐⭐⭐⭐<br>Niveau 5</button>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea" style="display: none;">
+            <div class="level-indicator">
+                <span id="currentLevel">Niveau 1</span>
+                <span id="cardCounter">Kaart 1 van 5</span>
+            </div>
+
+            <div class="card-container">
+                <div class="card" id="gameCard">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="corner top-left">
+                                <span class="number" id="num1">5</span>
+                            </div>
+                            <div class="corner top-right">
+                                <span class="number" id="num2">3</span>
+                            </div>
+                            <div class="card-center">
+                                <span class="goal">24</span>
+                            </div>
+                            <div class="corner bottom-left">
+                                <span class="number" id="num3">7</span>
+                            </div>
+                            <div class="corner bottom-right">
+                                <span class="number" id="num4">2</span>
+                            </div>
+                            <p class="hint">Klik voor de oplossing</p>
+                        </div>
+                        <div class="card-back">
+                            <div class="solution-label">Oplossing:</div>
+                            <div class="solution" id="solution">(5 - 3) × 7 + 2 = 24</div>
+                            <p class="hint">Klik voor volgende kaart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" id="prevBtn">◀ Vorige</button>
+                <button class="control-btn" id="homeBtn">🏠 Terug</button>
+                <button class="control-btn" id="nextBtn">Volgende ▶</button>
+            </div>
+
+            <div class="operators-reminder">
+                <span>Gebruik: <strong>+</strong> plus</span>
+                <span><strong>−</strong> min</span>
+                <span><strong>×</strong> keer</span>
+                <span><strong>÷</strong> delen</span>
+            </div>
+        </div>
+
+        <div class="instructions" id="instructions">
+            <h3>Hoe speel je?</h3>
+            <ul>
+                <li>Je ziet een kaart met 4 getallen</li>
+                <li>Gebruik <strong>alle vier</strong> de getallen</li>
+                <li>Gebruik +, −, × en ÷ om <strong>24</strong> te maken</li>
+                <li>Klik op de kaart om de oplossing te zien</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
