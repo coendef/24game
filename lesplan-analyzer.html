@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesplan Analyzer - Pabo</title>
+    <link rel="stylesheet" href="lesplan-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Lesplan Analyzer</h1>
+            <p class="subtitle">Analyseer en verbeter je lesplan voor de Pabo</p>
+        </header>
+
+        <main>
+            <!-- Invoer Sectie -->
+            <section id="inputSection" class="section">
+                <h2>Vul je lesplan in</h2>
+
+                <form id="lesplanForm">
+                    <!-- Basisgegevens -->
+                    <fieldset>
+                        <legend>1. Basisgegevens</legend>
+                        <div class="form-group">
+                            <label for="vakgebied">Vakgebied/Leergebied *</label>
+                            <input type="text" id="vakgebied" placeholder="bijv. Rekenen, Taal, Wereldoriëntatie" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="groep">Groep/Klas *</label>
+                                <select id="groep" required>
+                                    <option value="">Selecteer...</option>
+                                    <option value="1">Groep 1</option>
+                                    <option value="2">Groep 2</option>
+                                    <option value="3">Groep 3</option>
+                                    <option value="4">Groep 4</option>
+                                    <option value="5">Groep 5</option>
+                                    <option value="6">Groep 6</option>
+                                    <option value="7">Groep 7</option>
+                                    <option value="8">Groep 8</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="duur">Lesduur (minuten) *</label>
+                                <input type="number" id="duur" min="10" max="120" placeholder="45" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lesonderwerp">Lesonderwerp *</label>
+                            <input type="text" id="lesonderwerp" placeholder="bijv. Breuken vergelijken, Werkwoordspelling" required>
+                        </div>
+                    </fieldset>
+
+                    <!-- Beginsituatie -->
+                    <fieldset>
+                        <legend>2. Beginsituatie</legend>
+                        <div class="form-group">
+                            <label for="voorkennis">Voorkennis van de leerlingen *</label>
+                            <textarea id="voorkennis" rows="3" placeholder="Wat weten/kunnen de leerlingen al? Welke voorkennis is nodig?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="differentiatieBegin">Differentiatie in de beginsituatie</label>
+                            <textarea id="differentiatieBegin" rows="2" placeholder="Welke verschillen zijn er tussen leerlingen? (niveau, tempo, interesse)"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Leerdoelen -->
+                    <fieldset>
+                        <legend>3. Leerdoelen</legend>
+                        <div class="form-group">
+                            <label for="leerdoel1">Leerdoel 1 (hoofddoel) *</label>
+                            <textarea id="leerdoel1" rows="2" placeholder="Formuleer SMART: Aan het eind van de les kan de leerling..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="leerdoel2">Leerdoel 2 (optioneel)</label>
+                            <textarea id="leerdoel2" rows="2" placeholder="Eventueel tweede leerdoel..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="leerdoel3">Leerdoel 3 (optioneel)</label>
+                            <textarea id="leerdoel3" rows="2" placeholder="Eventueel derde leerdoel..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Lesopbouw -->
+                    <fieldset>
+                        <legend>4. Lesopbouw</legend>
+                        <div class="form-group">
+                            <label for="introductie">Introductie/Leskern *</label>
+                            <textarea id="introductie" rows="3" placeholder="Hoe start je de les? Hoe activeer je voorkennis? Hoe introduceer je het onderwerp?" required></textarea>
+                            <div class="form-row inline">
+                                <label for="introTijd">Tijd:</label>
+                                <input type="number" id="introTijd" min="1" max="30" placeholder="5"> min
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kern">Kern van de les *</label>
+                            <textarea id="kern" rows="5" placeholder="Beschrijf de belangrijkste leeractiviteiten. Wat doe jij als leerkracht? Wat doen de leerlingen?" required></textarea>
+                            <div class="form-row inline">
+                                <label for="kernTijd">Tijd:</label>
+                                <input type="number" id="kernTijd" min="5" max="90" placeholder="30"> min
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="afsluiting">Afsluiting *</label>
+                            <textarea id="afsluiting" rows="3" placeholder="Hoe sluit je de les af? Hoe check je of de doelen behaald zijn?" required></textarea>
+                            <div class="form-row inline">
+                                <label for="afsluitTijd">Tijd:</label>
+                                <input type="number" id="afsluitTijd" min="1" max="30" placeholder="10"> min
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Didactiek -->
+                    <fieldset>
+                        <legend>5. Didactiek</legend>
+                        <div class="form-group">
+                            <label for="werkvorm">Werkvormen *</label>
+                            <textarea id="werkvorm" rows="2" placeholder="Welke werkvormen gebruik je? (klassikaal, groepswerk, individueel, coöperatief leren...)" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="differentiatie">Differentiatie in de les *</label>
+                            <textarea id="differentiatie" rows="3" placeholder="Hoe pas je de les aan voor verschillende niveaus? (verrijking, extra ondersteuning, tempo)" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="materialen">Materialen en middelen *</label>
+                            <textarea id="materialen" rows="2" placeholder="Welke materialen heb je nodig? (werkbladen, digibord, concreet materiaal...)" required></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Evaluatie -->
+                    <fieldset>
+                        <legend>6. Evaluatie</legend>
+                        <div class="form-group">
+                            <label for="evaluatie">Evaluatie van de leerdoelen *</label>
+                            <textarea id="evaluatie" rows="3" placeholder="Hoe controleer je of leerlingen de leerdoelen hebben behaald? Welke evaluatievorm gebruik je?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="successcriteria">Succescriteria</label>
+                            <textarea id="successcriteria" rows="2" placeholder="Wanneer is het doel behaald? Wat moeten leerlingen kunnen laten zien?"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div class="button-group">
+                        <button type="button" id="analyzeBtn" class="btn-primary">Analyseer Lesplan</button>
+                        <button type="reset" class="btn-secondary">Wis Formulier</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Resultaten Sectie -->
+            <section id="resultSection" class="section hidden">
+                <h2>Analyse Resultaten</h2>
+
+                <div id="overallScore" class="score-card">
+                    <div class="score-circle">
+                        <span id="scoreNumber">0</span>
+                        <span class="score-label">/ 100</span>
+                    </div>
+                    <div class="score-text">
+                        <h3 id="scoreTitle">Beoordeling</h3>
+                        <p id="scoreDescription">Analyseer je lesplan om feedback te krijgen.</p>
+                    </div>
+                </div>
+
+                <div id="feedbackCategories">
+                    <!-- Dynamisch gevuld met JavaScript -->
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="backBtn" class="btn-secondary">Terug naar Formulier</button>
+                    <button type="button" id="printBtn" class="btn-primary">Print Rapport</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Lesplan Analyzer voor Pabo-studenten | Hulpmiddel voor zelfreflectie</p>
+        </footer>
+    </div>
+
+    <script src="lesplan-analyzer.js"></script>
+</body>
+</html>
